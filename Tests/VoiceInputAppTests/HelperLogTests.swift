@@ -52,5 +52,8 @@ final class HelperLogTests: XCTestCase {
         let handle = HelperLog.handleForNewLaunch(applicationSupportRoot: root)
 
         XCTAssertNoThrow(try handle.write(contentsOf: Data(repeating: 65, count: 200_000)))
+        // Its own descriptor, so nothing else in the process can close it.
+        XCTAssertFalse(handle === FileHandle.nullDevice)
+        XCTAssertNoThrow(try handle.close())
     }
 }

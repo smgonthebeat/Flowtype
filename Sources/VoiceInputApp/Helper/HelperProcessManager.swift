@@ -356,12 +356,18 @@ enum HelperLog {
                 try fileManager.moveItem(at: current, to: previous)
             }
             guard fileManager.createFile(atPath: current.path, contents: nil) else {
-                return FileHandle.nullDevice
+                return discardingHandle()
             }
             return try FileHandle(forWritingTo: current)
         } catch {
-            return FileHandle.nullDevice
+            return discardingHandle()
         }
+    }
+
+    /// A handle of its own on /dev/null. `FileHandle.nullDevice` is one object shared by the whole
+    /// process, and on some macOS 15 builds a write to it fails as "closed" (hosted CI, 2026-12-09).
+    private static func discardingHandle() -> FileHandle {
+        FileHandle(forWritingAtPath: "/dev/null") ?? FileHandle.nullDevice
     }
 
     /// The last lines of the current helper log, for diagnostics.
