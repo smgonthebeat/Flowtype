@@ -54,6 +54,8 @@ enum MathNodeRenderer {
             return text == "inf" ? #"\infty"# : text.replacingOccurrences(of: "%", with: #"\%"#)
         case .text(let text):
             return text
+        case .word(let text):
+            return #"\text{"# + text + "}"
         case .index(let items):
             return items.map(latex).joined()
         case .symbol(let atom):
@@ -67,7 +69,7 @@ enum MathNodeRenderer {
         case .juxtaposition(let factors):
             var out = ""
             for (k, f) in factors.enumerated() {
-                if k > 0, !(factors[k - 1].isNumber && !f.isNumber) { out += " " }
+                if k > 0, !(factors[k - 1].isNumber && !f.isNumber), !isGluedGroup(f, after: factors[k - 1]) { out += " " }
                 out += latexWrapped(f)
             }
             return out
@@ -179,6 +181,11 @@ enum MathNodeRenderer {
         }
     }
 
+    /// 6(x + y), x(y + 1), (a + b)(c + d): a group is written against the factor before it.
+    private static func isGluedGroup(_ node: MathNode, after previous: MathNode) -> Bool {
+        node.isGroup && (previous.isNumber || previous.isSymbol || previous.isGroup)
+    }
+
     private static func latexWrapped(_ node: MathNode) -> String {
         node.isLooseBinaryOrRelation ? "(" + latex(node) + ")" : latex(node)
     }
@@ -199,7 +206,7 @@ enum MathNodeRenderer {
         switch node.content {
         case .number(let text):
             return text == "inf" ? "∞" : text
-        case .text(let text):
+        case .text(let text), .word(let text):
             return text
         case .index(let items):
             return items.map(unicode).joined()
@@ -217,7 +224,8 @@ enum MathNodeRenderer {
                 let previous = k > 0 ? factors[k - 1] : nil
                 let fIsSymbolOrRoot: Bool
                 if f.isSymbol { fIsSymbolOrRoot = true } else if case .root = f.content { fIsSymbolOrRoot = true } else { fIsSymbolOrRoot = false }
-                if let previous, !(fIsSymbolOrRoot && (previous.isSymbol || previous.isNumber)) { out += " " }
+                if let previous, !(fIsSymbolOrRoot && (previous.isSymbol || previous.isNumber)),
+                   !isGluedGroup(f, after: previous) { out += " " }
                 out += unicodeWrapped(f, fraction: true)
             }
             return out

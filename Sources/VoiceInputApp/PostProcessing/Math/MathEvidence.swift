@@ -19,6 +19,15 @@ enum MathEvidence {
         var properNames = 0
         var hasArithmetic = false
         var hasAmbiguousArgument = false
+        /// Unknown words standing as operands, and the infix operators of the span.
+        var words = 0
+        var infixOperators = 0
+        /// Symbols whose index follows a one-letter label word (Q three).
+        var labelIndexes = 0
+        /// A run of bare letters (U S, x y z), which is usually spelling.
+        var hasLetterRun = false
+        /// Letters and Greek names standing as operands; the letters of an index (u sub k) are not.
+        var operandSymbols = Set<String>()
 
         /// design.md 6.1: strong 2 points, medium 1, up to two solid letters 1 each.
         var score: Int { 2 * strong + medium + min(2, solidLetters.count) }
@@ -48,8 +57,9 @@ enum MathEvidence {
         switch node.content {
         case .symbol(let atom):
             tally.alias += (atom.isAlias ? 1 : 0) + atom.aliasModifierCount
-            if atom.greekName != nil, !atom.isAlias {
+            if let name = atom.greekName, !atom.isAlias {
                 tally.greek += 1
+                tally.operandSymbols.insert(name.lowercased())
                 if atom.isProperName { tally.properNames += 1 }
             } else if let letter = atom.latinLetter, !atom.isAlias {
                 if atom.isNamedNotation {
@@ -57,6 +67,7 @@ enum MathEvidence {
                     tally.hasConnector = true
                 } else if !atom.isWeakLetter {
                     tally.solidLetters.insert(String(letter).lowercased())
+                    tally.operandSymbols.insert(String(letter).lowercased())
                 }
                 if atom.isPronounI { tally.pronouns += 1 }
             }
@@ -72,22 +83,36 @@ enum MathEvidence {
                 tally.medium += 1
             }
             if atom.hasDecoration { tally.isStructured = true }
+            if atom.hasLabelIndex { tally.labelIndexes += 1 }
             tally.atoms += 1
+            let operands = tally.operandSymbols
             if let sub = atom.subscriptNode { walk(sub, into: &tally) }
             if let sup = atom.superscriptNode { walk(sup, into: &tally) }
+            tally.operandSymbols = operands
             return
         case .number:
             tally.numbers += 1
             return
         case .text:
             return
+        case .word:
+            tally.words += 1
+            return
         default:
             break
         }
         tally.isStructured = true
+        if isLetterRun(node) { tally.hasLetterRun = true }
         if node.hasAmbiguousArgument { tally.hasAmbiguousArgument = true }
         switch node.content {
         case .binary, .product, .power, .fraction, .root, .factorial: tally.hasArithmetic = true
+        default: break
+        }
+        switch node.content {
+        case .binary(_, _, _, let tight): tally.infixOperators += tight ? 0 : 1
+        case .product(let items): tally.infixOperators += items.count - 1
+        case .fraction: tally.infixOperators += 1
+        case .relation(_, let links): tally.infixOperators += links.count
         default: break
         }
         switch node.content {
@@ -117,6 +142,25 @@ enum MathEvidence {
         // A run of bare Latin letters is spelling (U S A, x y z: design.md 5.2), so another formula
         // in the sentence does not turn it into a product.
         let bonus = context.hasSentenceBonus && !isLetterRun(node)
+        if ev.labelIndexes > 0 {
+            // Q three, Exercise three Q two H, Q1 plus Q2 revenue: a letter and number after "q" is a
+            // label unless an operator ties it into a formula. One operator between labels only
+            // (Q1 plus Q2) is a formula when it is the whole utterance.
+            let onlyLabels = ev.labelIndexes == ev.atoms
+            if ev.infixOperators == 0 || (onlyLabels && ev.infixOperators == 1 && !context.isStandalone) {
+                return Decision(accepted: false, reason: "label")
+            }
+        }
+        if ev.words > 0 {
+            // An unknown word is never evidence, and prose puts one next to a letter easily (the S plus
+            // model, x times faster, n equal parts, U S plus Canada, the U K minus Scotland). A formula
+            // with words has a symbol and two operators, or one operator and two symbols that are
+            // neither a spelled run nor a letter with its index.
+            let symbols = ev.operandSymbols.count
+            guard symbols >= 1, ev.infixOperators >= 2 || (symbols >= 2 && !ev.hasLetterRun) else {
+                return Decision(accepted: false, reason: "words without enough symbols")
+            }
+        }
         if let atom = node.atom, !ev.isStructured {
             guard atom.greekName != nil, !atom.isAlias else { return Decision(accepted: false, reason: "bare letter") }
             if context.isStandalone { return Decision(accepted: true, reason: "standalone symbol") }

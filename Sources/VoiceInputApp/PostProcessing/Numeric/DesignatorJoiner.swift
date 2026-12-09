@@ -8,8 +8,10 @@ struct DesignatorJoinResult {
 /// One standalone capital letter spoken with a number is an identifier: S1, F1, A1, V4, M4, H0.
 /// Both the number conversion (`DesignatorRecognizer`) and the join (`DesignatorJoiner`) ask this
 /// rule, so one identifier can no longer come out as "S one", "S 2" and "S9" in the same list
-/// (2026-10-25). The one exception is a number that counts what follows it: plan B 3 times,
-/// vitamin C 500 mg, 方案 B 3 次.
+/// (2026-10-25). The academic reference grammar asks it too before it reads a letter and a number
+/// as a section (2026-12-09). The one exception is a number that counts what follows it: plan B 3
+/// times, vitamin C 500 mg, 方案 B 3 次, B 50%; and the letter A is also the English article
+/// (A 4 year plan, A 5-minute break, A 3.5 GPA).
 enum DesignatorRule {
     static let countNouns: Set<String> = [
         "time", "times", "year", "years", "month", "months", "week", "weeks", "day", "days", "hour", "hours",
@@ -51,6 +53,13 @@ enum DesignatorRule {
         var offset = numberEnd
         while let c = text.at(offset), CharClass.isHorizontalSpace(c) { offset += 1 }
         guard let next = text.at(offset) else { return false }
+        // B 50%: the joiner asks after "percent" has been written as a sign.
+        if percentSigns.contains(next) { return true }
+        // A capital that opens the sentence does not tell the letter A from the article.
+        let opensSentenceWithA = text.at(letter) == "A" && opensSentence(at: letter, in: text)
+        // A 5-minute break, A 50-50 chance.
+        if opensSentenceWithA, offset == numberEnd, next == "-",
+           text.at(offset + 1).map(CharClass.isASCIIWordChar) ?? false { return true }
         if CharClass.isHan(next) {
             guard startsMeasureWord(at: offset, text) else { return false }
             // 第 F 1 题: an ordinal label, not a count.
@@ -65,9 +74,39 @@ enum DesignatorRule {
         let lower = word.lowercased()
         // "A five star hotel": before an English word, A is the article.
         if text.at(letter) == "A", word == lower { return true }
+        // "A 3.5 GPA", "A 4 K monitor": at the start of a sentence a capitalised word does the same,
+        // unless it is the next identifier of a list (A 1 B 2 C 3).
+        if opensSentenceWithA, !(word.count == 1 && startsNumber(at: end, text)) { return true }
+        return isCountedWord(word, value: value)
+    }
+
+    static let percentSigns: Set<Character> = ["%", "％", "‰"]
+
+    /// The English word after a number is what the number counts: 3 times, 500 mg, 2 students.
+    static func isCountedWord(_ word: String, value: Int?) -> Bool {
+        let lower = word.lowercased()
         if countNouns.contains(lower) || EnglishNumericRecognizer.currencyAndClockWords.contains(lower) { return true }
         // A plural noun after a number above one is what the number counts: C 2 students.
         return value != 1 && word == lower && lower.count >= 4 && lower.hasSuffix("s") && !nonPluralS.contains(lower)
+    }
+
+    /// Nothing but space lies between `offset` and the start of the text or the end of a sentence.
+    static func opensSentence(at offset: Int, in text: NumericText) -> Bool {
+        var before = offset - 1
+        while let c = text.at(before), CharClass.isHorizontalSpace(c) { before -= 1 }
+        guard let c = text.at(before) else { return true }
+        return c.isNewline || ".!?。！？".contains(c)
+    }
+
+    /// A number (digits or a number word) follows after horizontal space.
+    static func startsNumber(at offset: Int, _ text: NumericText) -> Bool {
+        var index = offset
+        while let c = text.at(index), CharClass.isHorizontalSpace(c) { index += 1 }
+        guard let c = text.at(index) else { return false }
+        if CharClass.isASCIIDigit(c) { return true }
+        var end = index
+        while let next = text.at(end), CharClass.isASCIILetter(next) { end += 1 }
+        return end > index && EnglishNumberGrammar.isCardinalWord(text.slice(index..<end).lowercased())
     }
 
     static func startsMeasureWord(at offset: Int, _ text: NumericText) -> Bool {
@@ -183,7 +222,7 @@ enum DesignatorJoiner {
             // (Exercise 3 Q 2 H -> Q2 H: part H of question 2).
             if value == 2, partyLetters.contains(c), numericText.at(end) == " ", let tail = numericText.at(end + 1),
                partyLetters.contains(tail), !(numericText.at(end + 2).map(CharClass.isASCIIWordChar) ?? false),
-               !startsNumber(at: end + 2, numericText), !protected.contains(where: { $0.contains(end + 1) }) {
+               !DesignatorRule.startsNumber(at: end + 2, numericText), !protected.contains(where: { $0.contains(end + 1) }) {
                 spaces.append(end)
                 after += String(tail)
                 range = letter..<(end + 2)
@@ -225,16 +264,5 @@ enum DesignatorJoiner {
             output.remove(at: numericText.index(space))
         }
         return DesignatorJoinResult(text: output, events: events)
-    }
-
-    /// A number (digits or a number word) follows after horizontal space.
-    private static func startsNumber(at offset: Int, _ text: NumericText) -> Bool {
-        var index = offset
-        while let c = text.at(index), CharClass.isHorizontalSpace(c) { index += 1 }
-        guard let c = text.at(index) else { return false }
-        if CharClass.isASCIIDigit(c) { return true }
-        var end = index
-        while let next = text.at(end), CharClass.isASCIILetter(next) { end += 1 }
-        return end > index && EnglishNumberGrammar.isCardinalWord(text.slice(index..<end).lowercased())
     }
 }

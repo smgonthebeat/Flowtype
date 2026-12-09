@@ -373,9 +373,11 @@ enum EnglishNumericRecognizer {
                       adjacent(all[fractionEnd - 1], all[fractionEnd], text), isFractionToken(all[fractionEnd]),
                       !context.isProtected(all[fractionEnd].range) { fractionEnd += 1 }
                 if fractionEnd > cursor + 1 {
+                    // A spoken decimal point is numeric evidence in its own right, so Title-Case
+                    // neighbours do not make it a name (Opus Five Point Five High). Names that
+                    // must stay in words are protected as known terms.
                     index = decimalPhrase(integerWords: words, integerDigits: nil, first: first, point: cursor,
-                                          fractionEnd: fractionEnd, all, context, &decisions,
-                                          nameEvidence: nameEvidence(first, fractionEnd - 1))
+                                          fractionEnd: fractionEnd, all, context, &decisions)
                     continue
                 }
                 // A number word right after "point" that belongs to a compound (point six-six):
@@ -543,8 +545,7 @@ enum EnglishNumericRecognizer {
         fractionEnd: Int,
         _ all: [Token],
         _ context: NumericContext,
-        _ decisions: inout NumericDecisions,
-        nameEvidence: Bool
+        _ decisions: inout NumericDecisions
     ) -> Int {
         let text = context.text
         let lastFraction = fractionEnd - 1
@@ -578,7 +579,6 @@ enum EnglishNumericRecognizer {
                 return abstain("glued to an identifier", until: stop)
             }
         }
-        if nameEvidence { return abstain("name evidence") }
         let integer: String?
         if let integerDigits {
             integer = integerDigits
@@ -677,6 +677,6 @@ enum EnglishNumericRecognizer {
               !context.isProtected(all[fractionEnd].range) { fractionEnd += 1 }
         guard fractionEnd > index + 2 else { return index + 2 }
         return decimalPhrase(integerWords: nil, integerDigits: token.original, first: index, point: index + 1,
-                             fractionEnd: fractionEnd, all, context, &decisions, nameEvidence: false)
+                             fractionEnd: fractionEnd, all, context, &decisions)
     }
 }

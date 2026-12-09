@@ -57,14 +57,30 @@ enum MathStage {
         var i = 0
         while i < tokens.count {
             let token = tokens[i]
-            guard [.word, .number, .zhNumber, .zh].contains(token.kind), !token.isClaimedByLabel, !isNoise(token) else {
+            guard [.word, .number, .zhNumber, .zh].contains(token.kind) || token.isHotwordWord,
+                  !token.isClaimedByLabel, !isNoise(token) else {
                 i += 1
                 continue
             }
-            guard let (node, spanEnd) = parser.parseSpan(at: i), spanEnd > i else {
+            guard var parsed = parser.parseSpan(at: i), parsed.next > i else {
                 i += 1
                 continue
             }
+            if parsed.node.containsWord {
+                // A span with unknown words is taken whole or not at all: it must be accepted on its own
+                // evidence (no sentence bonus), otherwise the text is read as it was without such words.
+                let inside = tokens[i..<parsed.next].filter { $0.kind != .punctuation && $0.sentence == token.sentence }.count
+                let context = MathEvidence.Context(isStandalone: (sentenceSizes[token.sentence] ?? 0) == inside,
+                                                   hasSentenceBonus: false, hasCue: false)
+                if !MathEvidence.decide(parsed.node, context: context).accepted {
+                    guard let plain = parser.parseSpan(at: i, allowWords: false), plain.next > i else {
+                        i += 1
+                        continue
+                    }
+                    parsed = plain
+                }
+            }
+            let (node, spanEnd) = parsed
             var j = spanEnd
             // A formula followed by code punctuation is code (var x = 1).
             if j < tokens.count, tokens[j].kind == .symbol, "=:;{([".contains(tokens[j].text) {

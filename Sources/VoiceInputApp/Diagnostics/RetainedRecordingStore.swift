@@ -3,7 +3,19 @@ import Foundation
 final class RetainedRecordingStore {
     let directoryURL: URL
 
-    static let retainedRecordingLimit = 3
+    static let defaultRetainedRecordingLimit = 3
+    static let testModeRetainedRecordingLimit = 20
+    static let testModeDefaultsKey = "recordingTestMode"
+
+    /// Three recordings normally. Test mode keeps more so a batch of spoken test sentences can be
+    /// replayed: `defaults write com.smg.flowtype recordingTestMode -bool true`.
+    static var retainedRecordingLimit: Int {
+        limit(testMode: UserDefaults.standard.bool(forKey: testModeDefaultsKey))
+    }
+
+    static func limit(testMode: Bool) -> Int {
+        testMode ? testModeRetainedRecordingLimit : defaultRetainedRecordingLimit
+    }
 
     static func defaultStore(fileManager: FileManager = .default) throws -> RetainedRecordingStore {
         let directory = try ApplicationSupport.directory(fileManager: fileManager)

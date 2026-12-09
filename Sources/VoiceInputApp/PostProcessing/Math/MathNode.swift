@@ -70,6 +70,8 @@ final class MathAtom {
     /// a A B C D F I: usually a label, grade, article or pronoun.
     var isWeakLetter = false
     var isPronounI = false
+    /// The implicit index follows a one-letter label word (Q three): alone it is a label, not a symbol.
+    var hasLabelIndex = false
 
     init(_ base: Base, upper: Bool = false) {
         self.base = base
@@ -129,6 +131,8 @@ final class MathNode {
         case number(String)
         /// Literal separator inside a subscript list (sub i comma j).
         case text(String)
+        /// An unknown word standing as an operand (intercept minus slope times x): copied as spoken.
+        case word(String)
         /// A multi-part subscript (ij, it, i,j).
         case index([MathNode])
         case symbol(MathAtom)
@@ -220,6 +224,44 @@ final class MathNode {
         return false
     }
 
+    var isGroup: Bool {
+        if case .group = content { return true }
+        return false
+    }
+
+    var isWord: Bool {
+        if case .word = content { return true }
+        return false
+    }
+
+    var containsWord: Bool { isWord || children.contains(where: \.containsWord) }
+
+    /// The operand that meets the next operator is an unknown word.
+    var endsWithWord: Bool {
+        switch content {
+        case .word: return true
+        case .negate(let x): return x.endsWithWord
+        case .binary(_, _, let r, _): return r.endsWithWord
+        case .product(let items): return items.last?.endsWithWord ?? false
+        case .fraction(_, let d, _): return d.endsWithWord
+        case .relation(_, let links): return links.last?.rhs.endsWithWord ?? false
+        default: return false
+        }
+    }
+
+    /// The operand that meets the previous operator is an unknown word.
+    var startsWithWord: Bool {
+        switch content {
+        case .word: return true
+        case .negate(let x): return x.startsWithWord
+        case .binary(_, let l, _, _): return l.startsWithWord
+        case .product(let items): return items.first?.startsWithWord ?? false
+        case .fraction(let n, _, _): return n.startsWithWord
+        case .relation(let first, _): return first.startsWithWord
+        default: return false
+        }
+    }
+
     /// A binary that is not tight, or a relation: wrapped in parentheses inside products.
     var isLooseBinaryOrRelation: Bool {
         switch content {
@@ -238,7 +280,7 @@ final class MathNode {
     /// Every child node, for evidence walks.
     var children: [MathNode] {
         switch content {
-        case .number, .text: return []
+        case .number, .text, .word: return []
         case .index(let items): return items
         case .symbol(let atom): return [atom.subscriptNode, atom.superscriptNode].compactMap { $0 }
         case .negate(let x), .group(let x), .factorial(let x): return [x]
@@ -287,7 +329,7 @@ final class MathNode {
             links.forEach { $0.rhs.uppercaseVariables() }
         case .bigOperator(let op):
             op.body?.uppercaseVariables()
-        case .number, .text, .index, .distribution, .derivative:
+        case .number, .text, .word, .index, .distribution, .derivative:
             break
         }
     }

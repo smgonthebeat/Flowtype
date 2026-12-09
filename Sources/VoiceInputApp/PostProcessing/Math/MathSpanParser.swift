@@ -21,6 +21,13 @@ final class MathSpanParser {
     private var stopChinesePostfixFunctions = false
     private var depth = 0
     private var budget = MathSpanParser.stepBudget
+    /// Unknown words may stand as operands (off for the fallback parse of a rejected span).
+    private var allowsWords = true
+    private var spanStart = 0
+    /// The token right after the last operator or opening bracket: where an unknown word may stand.
+    private var wordSlot = -1
+    /// Groups being read; a bare "bracket" after an operand closes one of them instead of opening another.
+    private var openGroups = 0
 
     init(_ stream: MathTokenStream) {
         self.stream = stream
@@ -29,12 +36,16 @@ final class MathSpanParser {
     }
 
     /// The longest expression that starts at token `start`.
-    func parseSpan(at start: Int) -> Parse? {
+    func parseSpan(at start: Int, allowWords: Bool = true) -> Parse? {
         limit = min(tokens.count, start + Self.maxSpanTokens)
         budget = Self.stepBudget
         depth = 0
         inIntegral = 0
         stopChinesePostfixFunctions = false
+        allowsWords = allowWords
+        spanStart = start
+        wordSlot = -1
+        openGroups = 0
         return relation(start)
     }
 
@@ -58,13 +69,8 @@ final class MathSpanParser {
         static let degreesOfFreedom = MathPhraseTable(["degrees of freedom", "degree of freedom"])
         static let plusMinus = MathPhraseTable(["plus", "minus"])
         static let quantity = MathPhraseTable(["quantity"])
-        static let openGroup = MathPhraseTable([
-            "open paren", "open parenthesis", "left paren", "left parenthesis", "open bracket", "left bracket"
-        ])
-        static let closeGroup = MathPhraseTable([
-            "end quantity", "close quantity", "close paren", "close parenthesis", "right paren", "right parenthesis",
-            "close bracket", "right bracket"
-        ])
+        static let openGroup = MathPhraseTable(T.openGroupPhrases)
+        static let closeGroup = MathPhraseTable(T.closeGroupPhrases)
         static let fraction = MathPhraseTable(["the fraction", "fraction"])
         static let roots: [String: Int] = [
             "square root of": 2, "square root": 2, "cube root of": 3, "cube root": 3, "root": 2, "sqrt": 2
@@ -458,6 +464,7 @@ final class MathSpanParser {
             }
             if atom.subscriptNode == nil, atom.superscriptNode == nil, atom.primes == 0, let r = implicitIndex(atom, i) {
                 atom.subscriptNode = r.node
+                atom.hasLabelIndex = tok(i)?.followsLetterLabel == true
                 i = r.next
                 continue
             }
@@ -578,29 +585,50 @@ final class MathSpanParser {
 
     private func primary(_ i: Int, juxtaposed: Bool = false) -> Parse? {
         guard let t = tok(i), !t.isClaimedByLabel,
-              [.word, .number, .zhNumber, .zh].contains(t.kind) else { return nil }
+              [.word, .number, .zhNumber, .zh].contains(t.kind) || t.isHotwordWord else { return nil }
         guard enter() else { return nil }
         defer { leave() }
+        if t.isHotwordWord { return juxtaposed ? nil : plainWord(i) }
         let the = word(i) == "the" ? i + 1 : i
 
         // Grouping: the quantity ... [end quantity], open paren ... close paren, 括号 ... 括回.
         var groupStart: Int?
+        var isBareGroup = false
         if the > i, let (_, k) = phrase(the, P.quantity) {
             groupStart = k
         } else if let (_, k) = phrase(i, P.openGroup) {
             groupStart = k
         } else if zhw(i, .leftParen) {
             groupStart = i + 1
+        } else if word(i) == T.bareGroupWord, !juxtaposed || openGroups == 0 {
+            // After an operator an operand must follow, so the word opens; after an operand it opens
+            // only when no group is waiting for its close.
+            groupStart = i + 1
+            isBareGroup = true
         }
         if let groupStart {
-            guard let r = relation(need(groupStart)) else { return nil }
+            let start = need(groupStart)
+            wordSlot = start
+            openGroups += 1
+            let inner = relation(start)
+            openGroups -= 1
+            guard let r = inner else { return nil }
             var j = r.next
+            var isClosed = true
             if let (_, k) = phrase(j, P.closeGroup) {
                 j = k
             } else if zhw(j, .rightParen) {
                 j += 1
+            } else if word(j) == T.bareGroupWord {
+                j += 1
+            } else {
+                isClosed = false
             }
-            return groupPostfix((MathNode(.group(r.node), strong: 1, connector: true), j))
+            // A bare "bracket" that is never closed may be the noun (the tax bracket x is ...): it is a
+            // group only when it runs to the end of the sentence, and then it is no evidence.
+            if isBareGroup, !isClosed, let after = tok(j), after.kind != .punctuation { return nil }
+            let strong = isBareGroup && !isClosed ? 0 : 1
+            return groupPostfix((MathNode(.group(r.node), strong: strong, connector: true), j))
         }
 
         // The fraction a over b: always tight.
@@ -642,7 +670,7 @@ final class MathSpanParser {
         if let r = distribution(i, statement: false) { return r }
         if !juxtaposed, let r = named(i) { return r }
         if let r = number(i) { return groupPostfix(r) }
-        guard let b = baseSymbol(i) else { return nil }
+        guard let b = baseSymbol(i) else { return juxtaposed ? nil : plainWord(i) }
         let (node, j) = postfix(b)
         guard let atom = node.atom else { return (node, j) }
 
@@ -656,6 +684,54 @@ final class MathSpanParser {
             }
         }
         return (node, j)
+    }
+
+    /// An unknown word in operand position (y equals intercept minus slope times x) is copied as spoken.
+    /// It is the whole operand: first in the span or right after an operator or an opening bracket, and
+    /// followed by an operator, a closing bracket, a grammar word, punctuation, Han text or the end.
+    /// Longer names (fixed cost) are not read. The word is no evidence: MathEvidence asks for symbols
+    /// around it, and MathStage reads the text without words when that span is rejected.
+    private func plainWord(_ i: Int) -> Parse? {
+        guard allowsWords, i == spanStart || i == wordSlot, let t = tok(i), t.kind == .word || t.isHotwordWord,
+              !t.isClaimedByLabel, t.text.count >= 2, t.text.allSatisfy(MathLexer.isASCIILetter),
+              !T.nonOperandWords.contains(t.lower), !isCardinalWord(t.lower), !T.hesitations.contains(t.lower),
+              !isInfixStart(i) else { return nil }
+        let node = MathNode(.word(t.text))
+        let j = i + 1
+        if isInfixStart(beforeInfix(j)) { return (node, j) }
+        guard i != spanStart else { return nil }
+        guard let next = tok(j) else { return (node, j) }
+        switch next.kind {
+        case .punctuation, .hanProse, .zh:
+            return (node, j)
+        case .word:
+            let closes = openGroups > 0 && (phrase(j, P.closeGroup) != nil || next.lower == T.bareGroupWord)
+            return closes || T.nonOperandWords.contains(next.lower) ? (node, j) : nil
+        default:
+            return nil
+        }
+    }
+
+    /// The run time n, first divide by n, a time t, at one time x: before a base-form time / divide by /
+    /// multiply by, the operand that opens the span is prose when it is an unknown word and, for time,
+    /// also the number one, the article or the pronoun I. Inside a formula (minus slope time x, n minus
+    /// one time the sum) the same operand is read.
+    private func isProseBeforeBaseForm(_ operands: [MathNode], at start: Int, key: String) -> Bool {
+        guard operands.count == 1, start == spanStart, let first = operands.first else { return false }
+        if first.endsWithWord { return true }
+        guard key == "time" else { return false }
+        if first.numberText == "1" { return true }
+        guard let atom = first.atom, !atom.hasDecoration, let letter = atom.latinLetter else { return false }
+        return ["a", "A", "I"].contains(letter)
+    }
+
+    private func isInfixStart(_ j: Int) -> Bool {
+        for table in [P.relations, P.additions, P.multiplications, P.divisions, P.allOperators]
+            where phrase(j, table) != nil {
+            return true
+        }
+        return zh(j, in: T.zhRelations) != nil || zh(j, in: T.zhAdditions) != nil
+            || zh(j, in: T.zhMultiplications) != nil || zh(j, in: T.zhDivisions) != nil || zhw(j, .fenzhi)
     }
 
     /// Powers and factorial on a non-symbol operand; 开根号 after any operand.
@@ -1192,9 +1268,13 @@ final class MathSpanParser {
         var negative = false
         if !juxtaposed, word(i) == "minus" || word(i) == "negative" || zhw(i, .negative) {
             negative = true
+            if wordSlot == i || spanStart == i { wordSlot = i + 1 }
             i += 1
         }
         guard var (node, j) = primary(i, juxtaposed: juxtaposed) else { return nil }
+        if node.isWord {
+            return (negative ? MathNode(.negate(node), connector: true) : node, j)
+        }
         // Chinese postfix functions: X 的期望, X 和 Y 的协方差, X 的绝对值.
         while true {
             if zhw(j, .de), let z = zh(j + 1, in: T.zhFunctions), let id = T.zhFunctions[z], !stopChinesePostfixFunctions {
@@ -1236,6 +1316,7 @@ final class MathSpanParser {
     /// Juxtaposed factors: two pi r, beta one x. A number may only lead.
     private func unit(_ i: Int, limit: Int = 6) -> Parse? {
         guard let first = factor(i) else { return nil }
+        if first.node.endsWithWord { return first } // a word is a whole operand: nothing is juxtaposed to it
         var factors = [first.node]
         var j = first.next
         var last = first.node
@@ -1279,15 +1360,22 @@ final class MathSpanParser {
         while true {
             let k = beforeInfix(j)
             let s: Int
-            let operandStart: Int
+            var operandStart: Int
             if let (key, kk) = phrase(k, P.multiplications), let value = T.multiplications[key] {
-                (s, operandStart) = (value, kk)
+                if T.baseFormOperators.contains(key) {
+                    guard !isProseBeforeBaseForm(units, at: i, key: key) else { break }
+                    operandStart = kk
+                } else {
+                    operandStart = need(kk)
+                }
+                s = value
             } else if let z = zh(k, in: T.zhMultiplications), let value = T.zhMultiplications[z] {
-                (s, operandStart) = (value, k + 1)
+                (s, operandStart) = (value, need(k + 1))
             } else {
                 break
             }
-            guard let r = unit(need(operandStart)) else { break }
+            wordSlot = operandStart
+            guard let r = unit(operandStart) else { break }
             units.append(r.node)
             strength += s
             j = r.next
@@ -1321,12 +1409,17 @@ final class MathSpanParser {
             let k = beforeInfix(j)
             var op: InfixOperator?
             var operandStart = k
+            var isBaseForm = false
             if let (key, kk) = phrase(k, P.additions), let entry = T.additions[key] {
                 (op, operandStart) = (.add(entry.0), kk)
             } else if let z = zh(k, in: T.zhAdditions), let entry = T.zhAdditions[z] {
                 (op, operandStart) = (.add(entry.0), k + 1)
             } else if let (key, kk) = phrase(k, P.divisions), let entry = T.divisions[key] {
                 (op, operandStart) = (entry.isAllOver ? .allOver : .over(strength: entry.strength), kk)
+                if T.baseFormOperators.contains(key) {
+                    guard !isProseBeforeBaseForm(terms, at: i, key: key) else { break }
+                    isBaseForm = true
+                }
             } else if let z = zh(k, in: T.zhDivisions), let entry = T.zhDivisions[z] {
                 (op, operandStart) = (.over(strength: entry.strength), k + 1)
             } else if zhw(k, .fenzhi) {
@@ -1343,7 +1436,9 @@ final class MathSpanParser {
                 }
                 break
             }
-            guard let r = term(need(operandStart)) else { break }
+            if !isBaseForm { operandStart = need(operandStart) }
+            wordSlot = operandStart
+            guard let r = term(operandStart) else { break }
             terms.append(r.node)
             ops.append(op)
             j = r.next
@@ -1489,14 +1584,25 @@ final class MathSpanParser {
         while true {
             let k = beforeInfix(j)
             var found: (MathRelationOperator, Int, Int)?
+            var isBaseForm = false
             if let (key, kk) = phrase(k, P.relations), let entry = T.relations[key] {
                 found = (entry.0, entry.1, kk)
+                isBaseForm = T.baseFormOperators.contains(key)
             } else if let z = zh(k, in: T.zhRelations), let entry = T.zhRelations[z] {
                 found = (entry.0, entry.1, k + 1)
             }
             if let (op, strength, operandStart) = found {
-                guard let r = additive(need(operandStart)) else { break }
-                links.append(MathRelationLink(op: op, strength: strength, rhs: r.node))
+                // x equal three, but not "are equal. N is ...": the operand sits right against a base form.
+                let start = isBaseForm ? operandStart : need(operandStart)
+                wordSlot = start
+                guard let r = additive(start) else { break }
+                let previous = links.last?.rhs ?? left.node
+                let touchesWord = previous.endsWithWord || r.node.startsWithWord
+                // is in / at least / at most are too weak to hold an unknown word (the fair is in Rho).
+                if strength == 0, touchesWord { break }
+                // Other factors equal y: after a word, equal is as likely the adjective, so it is no evidence.
+                let counted = isBaseForm && previous.endsWithWord ? 0 : strength
+                links.append(MathRelationLink(op: op, strength: counted, rhs: r.node))
                 j = r.next
                 continue
             }

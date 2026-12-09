@@ -22,6 +22,7 @@ enum MathLexer {
         indices.append(text.endIndex)
         var stream = MathTokenStream(characters: characters, indices: indices, tokens: [])
         let protected = protectedOffsets(in: text, indices: indices, knownTerms: knownTerms)
+        let hotwords = Set(knownTerms.map { $0.lowercased() })
         var tokens: [MathToken] = []
         var position = 0
         var protectedIndex = 0
@@ -33,7 +34,10 @@ enum MathLexer {
             }
             if protectedIndex < protected.count, protected[protectedIndex].lowerBound <= position {
                 let span = protected[protectedIndex]
-                tokens.append(MathToken(.barrier, String(characters[span]), start: span.lowerBound, end: span.upperBound))
+                var barrier = MathToken(.barrier, String(characters[span]), start: span.lowerBound, end: span.upperBound)
+                barrier.isHotwordWord = barrier.text.count >= 2 && barrier.text.allSatisfy(isASCIILetter)
+                    && hotwords.contains(barrier.lower)
+                tokens.append(barrier)
                 position = span.upperBound
                 continue
             }
@@ -322,6 +326,8 @@ enum MathLexer {
     }
 
     /// part B, Q three, vitamin C: the letter or number after a label word is not a math atom.
+    /// A label word that is one letter (q) is also a variable, so its number is only marked: the parser
+    /// reads q one as a symbol and MathEvidence keeps it as spoken when it stands alone.
     private static func claimLabels(_ tokens: inout [MathToken]) {
         for k in tokens.indices where k + 1 < tokens.count {
             guard tokens[k].kind == .word, T.labelWords.contains(tokens[k].lower) else { continue }
@@ -329,7 +335,11 @@ enum MathLexer {
             guard [.word, .number, .zhNumber].contains(next.kind) else { continue }
             if next.kind != .word || next.text.count == 1 || T.units[next.lower] != nil || T.teens[next.lower] != nil
                 || T.tens[next.lower] != nil {
-                tokens[k + 1].isClaimedByLabel = true
+                if tokens[k].text.count == 1 {
+                    tokens[k + 1].followsLetterLabel = true
+                } else {
+                    tokens[k + 1].isClaimedByLabel = true
+                }
             }
         }
     }

@@ -574,10 +574,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
         isRecordingPreviewActive = false
         let recordingDuration = recordingStartedAt.map { Date().timeIntervalSince($0) } ?? 0
         recordingStartedAt = nil
-        recorder.stop()
         let practiceListener = onboardingPracticeListener
 
         if FnPressPolicy.isAccidentalTap(recordingDuration: recordingDuration) {
+            recorder.stop()
             // A tap this short holds no speech; the user most likely expects
             // tap-to-start. Teach hold-to-talk instead of reporting no speech.
             AppLogger.asr.info("dictation_accidental_tap session=\(previewID.uuidString, privacy: .public) duration_ms=\(Int(recordingDuration * 1000), privacy: .public)")
@@ -598,6 +598,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
         practiceListener?(.transcribing)
 
         guard let recordingURL = currentRecordingURL else {
+            recorder.stop()
             _ = dictationSession.handleFailure(session: previewID)
             capsule.update(.failure(capsuleCopy.capsuleTranscriptionFailed))
             scheduleCapsuleHide(after: 1.0, previewID: previewID) { [weak self] in
@@ -610,6 +611,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
         let selectedEngine = settingsStore.engine
         Task { @MainActor in
             defer { self.deleteTemporaryRecording(at: recordingURL) }
+            // The capsule already shows "transcribing"; the recorder keeps
+            // capturing a short tail so the last word is not cut off.
+            await self.recorder.stop(afterTail: RecordingTailPolicy.tail())
             do {
                 let result = try await transcribe(
                     url: recordingURL,

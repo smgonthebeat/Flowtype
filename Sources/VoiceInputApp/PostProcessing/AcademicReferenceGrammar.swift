@@ -568,6 +568,7 @@ enum AcademicReferenceGrammar {
             label = parsedLabel
             let numberStart = skipWhitespace(from: start + 1, tokens: tokens)
             guard let parsedNumber = parseNumber(at: numberStart, tokens: tokens) else { return nil }
+            guard !isArticleOrQuantity(letter: start, number: parsedNumber, tokens: tokens) else { return nil }
             number = parsedNumber
         } else {
             return nil
@@ -595,6 +596,40 @@ enum AcademicReferenceGrammar {
             parsedSubparts: subparts,
             evidence: subparts == nil ? .featureEnabledSection : .localSectionContext
         )
+    }
+
+    /// Words after which a lowercase "a" is still a label: section a five.
+    private static let sectionHeadWords: Set<String> = [
+        "section", "part", "question", "exercise", "problem", "sheet", "appendix"
+    ]
+
+    /// A letter and a number are not a section when the letter is the English article or the number
+    /// counts what follows (`DesignatorRule`, which the numeric stage asks for the same pair).
+    /// In running English a lowercase "a" before a number is the article: I got a 50, I need a ten
+    /// minute break. As a label the speech model writes the capital, or the pair stands in Chinese
+    /// text (a one的题) or after a head word (section a five).
+    private static func isArticleOrQuantity(letter: Int, number: ParsedNumber, tokens: [Token]) -> Bool {
+        let after = tokens[safe: number.endToken]
+        let next = tokens[safe: skipWhitespace(from: number.endToken, tokens: tokens)]
+        if let after, after.kind == .punctuation, after.text.count == 1,
+           DesignatorRule.percentSigns.contains(after.text.first!) { return true }
+        let isLetterA = tokens[letter].text.lowercased() == "a"
+        // A 3.5 GPA: a section number has no decimals.
+        if isLetterA, after?.text == ".", let fraction = tokens[safe: number.endToken + 1], fraction.kind == .digits,
+           after?.range.upperBound == fraction.range.lowerBound { return true }
+        guard tokens[letter].text == "a" else {
+            guard let next, next.kind == .latinWord else { return false }
+            return DesignatorRule.isCountedWord(next.text, value: number.value)
+        }
+        var previous = letter - 1
+        while let token = tokens[safe: previous], token.kind == .whitespace { previous -= 1 }
+        let word = tokens[safe: previous].flatMap {
+            $0.kind == .latinWord && $0.scope == tokens[letter].scope ? $0.text.lowercased() : nil
+        }
+        if let word, sectionHeadWords.contains(word) { return false }
+        if word != nil || after?.text == "-" { return true }
+        guard let next else { return false }
+        return next.kind == .latinWord || next.kind == .asciiIdentifier
     }
 
     private static func parseImpliedSectionA(

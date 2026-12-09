@@ -106,6 +106,21 @@ final class AudioRecorder {
         return url
     }
 
+    /// Keeps capturing for `tail` seconds, then stops. Returns at once when the
+    /// recording was stopped or replaced in the meantime.
+    @MainActor
+    func stop(afterTail tail: TimeInterval) async {
+        guard tail > 0, let sessionID = activeSessionID else {
+            stop()
+            return
+        }
+        // The key is up: the level meter belongs to the listening state only.
+        onRMS = nil
+        try? await Task.sleep(nanoseconds: UInt64(tail * 1_000_000_000))
+        guard activeSessionID == sessionID else { return }
+        stop()
+    }
+
     func stop() {
         activeSessionID = nil
         engine.inputNode.removeTap(onBus: 0)

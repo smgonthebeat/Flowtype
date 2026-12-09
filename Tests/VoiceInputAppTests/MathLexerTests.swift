@@ -91,7 +91,10 @@ final class MathLexerTests: XCTestCase {
 
     func testLabelsClaimTheNextLetterOrNumber() {
         let claimed = { (text: String) in self.tokens(text).filter(\.isClaimedByLabel).map(\.text) }
-        XCTAssertEqual(claimed("Q three part B"), ["three", "B"])
+        // q is also a variable (q one plus q two), so its number is only marked and the span decides.
+        XCTAssertEqual(claimed("Q three part B"), ["B"])
+        XCTAssertEqual(tokens("Q three part B").filter(\.followsLetterLabel).map(\.text), ["three"])
+        XCTAssertEqual(claimed("question three"), ["three"])
         XCTAssertEqual(claimed("vitamin C and plan B"), ["C", "B"])
         XCTAssertEqual(claimed("x plus y"), [])
     }

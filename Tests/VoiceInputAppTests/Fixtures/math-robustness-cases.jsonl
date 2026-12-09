@@ -1,0 +1,232 @@
+{"id": "RC-001", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Y equal intercept minus slope times x.", "expected_unicode": "y = intercept − slope·x.", "expected_latex": "$y = \\text{intercept} - \\text{slope} \\cdot x$."}
+{"id": "RC-002", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Profit equal p times q minus cost.", "expected_unicode": "Profit = p·q − cost.", "expected_latex": "$\\text{Profit} = p \\cdot q - \\text{cost}$."}
+{"id": "RK-001", "kind": "must-keep", "category": "recording", "source": "owner-recording", "input": "Revenue equal price time quantity.", "note": "words only: no symbol in the span (D100)"}
+{"id": "RC-003", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Q sub one plus Q sub two equal ten.", "expected_unicode": "q₁ + q₂ = 10.", "expected_latex": "$q_1 + q_2 = 10$."}
+{"id": "RC-004", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "P equal one hundred minus two bracket q one plus q two bracket.", "expected_unicode": "p = 100 − 2(q₁ + q₂).", "expected_latex": "$p = 100 - 2(q_1 + q_2)$."}
+{"id": "RK-002", "kind": "must-keep", "category": "recording", "source": "owner-recording", "input": "π sub one equal.", "note": "false start"}
+{"id": "RC-005", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Pi sub one equal p time q sub one minus c time q sub one.", "expected_unicode": "π₁ = p·q₁ − c·q₁.", "expected_latex": "$\\pi_1 = p \\cdot q_1 - c \\cdot q_1$."}
+{"id": "RC-006", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Five plus six bracket x sub one plus x two bracket.", "expected_unicode": "5 + 6(x₁ + x₂).", "expected_latex": "$5 + 6(x_1 + x_2)$."}
+{"id": "RC-007", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "Bracket x to the power of five plus x minus five bracket over p sub two.", "expected_unicode": "(x⁵ + x − 5)/p₂.", "expected_latex": "$\\frac{(x^5 + x - 5)}{p_2}$."}
+{"id": "RK-003", "kind": "must-keep", "category": "recording", "source": "owner-recording", "input": "X to the power.", "note": "false start"}
+{"id": "RC-008", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "X squared plus two x plus one equals bracket x plus one bracket square.", "expected_unicode": "x² + 2x + 1 = (x + 1)².", "expected_latex": "$x^2 + 2x + 1 = (x + 1)^2$."}
+{"id": "RC-009", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "所以这里的 marginal cost 等于二 q 加五。", "expected_unicode": "所以这里的 marginal cost = 2q + 5。", "expected_latex": "所以这里的 marginal $\\text{cost} = 2q + 5$。"}
+{"id": "RC-010", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "我们先算 y 等于 a plus b x，然后再把 x 等于三代进进去。", "expected_unicode": "我们先算 y = a + bx，然后再把 x = 3代进进去。", "expected_latex": "我们先算 $y = a + b x$，然后再把 $x = 3$代进进去。"}
+{"id": "RC-011", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "So the demand function is q 等于 fifty plus on a fifty minus two p right.", "expected_unicode": "So the demand function is q = 50 plus on a 50 − 2p right.", "expected_latex": "So the demand function is $q = 50$ plus on a $50 - 2p$ right.", "note": "a restart in mid-sentence"}
+{"id": "RC-012", "kind": "must-change", "category": "recording", "source": "owner-recording", "input": "So the demand function is Q equal fifty minus two P, right?", "expected_unicode": "So the demand function is q = 50 − 2p, right?", "expected_latex": "So the demand function is $q = 50 - 2p$, right?"}
+{"id": "RS-001", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x equal three", "reference": "x equals three"}
+{"id": "RS-002", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "so here x equal three and we stop", "reference": "so here x equals three and we stop"}
+{"id": "RS-003", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "y equal two x", "reference": "y equals two x"}
+{"id": "RS-004", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "two plus two equal four", "reference": "two plus two equals four"}
+{"id": "RS-005", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "alpha equal zero point five", "reference": "alpha equals zero point five"}
+{"id": "RS-006", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x squared equal y", "reference": "x squared equals y"}
+{"id": "RS-007", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "y equal a plus b x", "reference": "y equals a plus b x"}
+{"id": "RS-008", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "然后再把 x equal three 代进去", "reference": "然后再把 x equals three 代进去"}
+{"id": "RS-009", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "p time q", "reference": "p times q"}
+{"id": "RS-010", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "two time x plus one", "reference": "two times x plus one"}
+{"id": "RS-011", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "beta time x sub i", "reference": "beta times x sub i"}
+{"id": "RS-012", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x divide by y", "reference": "x divided by y"}
+{"id": "RS-013", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x plus one divide by two", "reference": "x plus one divided by two"}
+{"id": "RS-014", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "open paren x plus one close paren divide by n", "reference": "open paren x plus one close paren divided by n"}
+{"id": "RS-015", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x multiply by y", "reference": "x multiplied by y"}
+{"id": "RS-016", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "two multiply by x squared", "reference": "two multiplied by x squared"}
+{"id": "RS-017", "kind": "same-as", "category": "base-form", "source": "synthetic", "input": "x cube plus y square", "reference": "x cubed plus y squared"}
+{"id": "RC-013", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "x equal three", "expected_unicode": "x = 3", "expected_latex": "$x = 3$"}
+{"id": "RC-014", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "y equal intercept minus slope time x", "expected_unicode": "y = intercept − slope·x", "expected_latex": "$y = \\text{intercept} - \\text{slope} \\cdot x$", "note": "time after a word that is already inside the formula"}
+{"id": "RC-015", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "c equals revenue divide by q minus f", "expected_unicode": "c = revenue/(q − f)", "expected_latex": "$c = \\frac{\\text{revenue}}{q - f}$", "note": "a short sum after the bar is the denominator, as with divided by (design.md 5.5)"}
+{"id": "RC-016", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "p time q", "expected_unicode": "p·q", "expected_latex": "$p \\cdot q$"}
+{"id": "RC-017", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "x divide by y", "expected_unicode": "x/y", "expected_latex": "$\\frac{x}{y}$"}
+{"id": "RK-004", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "All men are created equal."}
+{"id": "RK-005", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "They are roughly equal in size."}
+{"id": "RK-006", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Cut the cake into five equal parts."}
+{"id": "RK-007", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Split the sample into n equal parts."}
+{"id": "RK-008", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "We want k equal groups."}
+{"id": "RK-009", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Both sides are equal. N is the sample size."}
+{"id": "RK-010", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Other factors equal, y rises."}
+{"id": "RK-011", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Other factors equal y rises."}
+{"id": "RK-012", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "All else being equal x would be larger."}
+{"id": "RK-013", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "The two estimates are equal I think."}
+{"id": "RK-014", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "One more time, x is the input."}
+{"id": "RK-015", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "It takes a long time I think."}
+{"id": "RK-016", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "This time x is bigger."}
+{"id": "RK-017", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "By the time n reaches the limit we stop."}
+{"id": "RK-018", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Three time zones apart."}
+{"id": "RK-019", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "It crashed n time steps in."}
+{"id": "RK-020", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "The response time t is short."}
+{"id": "RK-021", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "For the first time a student passed."}
+{"id": "RK-022", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Last time I checked it was fine."}
+{"id": "RK-023", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "You get a divide by zero error."}
+{"id": "RK-024", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "First divide by n and then round."}
+{"id": "RK-025", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Just multiply by two."}
+{"id": "RK-026", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Then we divide by the total."}
+{"id": "RK-027", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Next time y is ready, ping me."}
+{"id": "RK-028", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Is it time x went home?"}
+{"id": "RK-029", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "The square table seats four."}
+{"id": "RK-030", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Times Square is crowded."}
+{"id": "RC-018", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "The run time n squared is too slow.", "expected_unicode": "The run time n² is too slow.", "expected_latex": "The run time $n^2$ is too slow.", "note": "only n squared is a formula"}
+{"id": "RC-019", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "The waiting time w equals five minutes.", "expected_unicode": "The waiting time w = 5 minutes.", "expected_latex": "The waiting time $w = 5$ minutes.", "note": "time is not times after an ordinary word", "scope": "pipeline"}
+{"id": "RC-020", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "At time t equals zero the price jumps.", "expected_unicode": "At time t = 0 the price jumps.", "expected_latex": "At time $t = 0$ the price jumps.", "scope": "pipeline"}
+{"id": "RC-021", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "Simply multiply by x squared.", "expected_unicode": "Simply multiply by x².", "expected_latex": "Simply multiply by $x^2$."}
+{"id": "RC-022", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "Make x and y equal. N plus one is the next index.", "expected_unicode": "Make x and y equal. n + 1 is the next index.", "expected_latex": "Make x and y equal. $n + 1$ is the next index.", "note": "equal does not reach across a sentence end", "scope": "pipeline"}
+{"id": "RS-018", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "two bracket x plus one bracket", "reference": "two open bracket x plus one close bracket"}
+{"id": "RS-019", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "bracket a plus b bracket bracket c plus d bracket", "reference": "open bracket a plus b close bracket open bracket c plus d close bracket"}
+{"id": "RS-020", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "bracket x plus one bracket squared", "reference": "open bracket x plus one close bracket squared"}
+{"id": "RS-021", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "x times bracket y minus z bracket", "reference": "x times open bracket y minus z close bracket"}
+{"id": "RS-022", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "one over bracket x plus y bracket", "reference": "one over open bracket x plus y close bracket"}
+{"id": "RS-023", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "five plus six bracket x one plus x two", "reference": "five plus six open bracket x one plus x two"}
+{"id": "RS-024", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "bracket a plus bracket b minus c bracket bracket times d", "reference": "open bracket a plus open bracket b minus c close bracket close bracket times d"}
+{"id": "RS-025", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "y equals bracket a plus b bracket x", "reference": "y equals open bracket a plus b close bracket x"}
+{"id": "RS-026", "kind": "same-as", "category": "bracket", "source": "synthetic", "input": "bracket x plus one close bracket squared", "reference": "open bracket x plus one close bracket squared"}
+{"id": "RC-023", "kind": "must-change", "category": "bracket", "source": "synthetic", "input": "two bracket x plus one bracket", "expected_unicode": "2(x + 1)", "expected_latex": "$2(x + 1)$"}
+{"id": "RC-024", "kind": "must-change", "category": "bracket", "source": "synthetic", "input": "open paren a plus b close paren open paren c plus d close paren", "expected_unicode": "(a + b)(c + d)", "expected_latex": "$(a + b)(c + d)$", "note": "no space before a group (was (a + b) (c + d))"}
+{"id": "RC-025", "kind": "must-change", "category": "bracket", "source": "synthetic", "input": "x open paren y plus one close paren", "expected_unicode": "x(y + 1)", "expected_latex": "$x(y + 1)$"}
+{"id": "RK-031", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "That bonus puts me in a higher tax bracket."}
+{"id": "RK-032", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "The tax bracket I am in is high."}
+{"id": "RK-033", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "Which income bracket are you in?"}
+{"id": "RK-034", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "Put the note in brackets."}
+{"id": "RK-035", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "The bracket x holds the shelf."}
+{"id": "RK-036", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "March Madness bracket picks are due."}
+{"id": "RK-037", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "Add a square bracket after the index."}
+{"id": "RK-038", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "My bracket a year ago was lower."}
+{"id": "RK-039", "kind": "must-keep", "category": "bracket-prose", "source": "adversarial", "input": "Bracket five is the last one."}
+{"id": "RC-026", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "q one plus q two", "expected_unicode": "q₁ + q₂", "expected_latex": "$q_1 + q_2$", "note": "the whole utterance"}
+{"id": "RC-027", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "so q one plus q two equals ten here", "expected_unicode": "so q₁ + q₂ = 10 here", "expected_latex": "so $q_1 + q_2 = 10$ here"}
+{"id": "RC-028", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "then q one plus q two minus five is left", "expected_unicode": "then q₁ + q₂ − 5 is left", "expected_latex": "then $q_1 + q_2 - 5$ is left"}
+{"id": "RC-029", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "so p plus q one is the total", "expected_unicode": "so p + q₁ is the total", "expected_latex": "so $p + q_1$ is the total"}
+{"id": "RC-030", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "Q1 plus Q2 equals ten", "expected_unicode": "q₁ + q₂ = 10", "expected_latex": "$q_1 + q_2 = 10$"}
+{"id": "RC-031", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "p equals one hundred minus two q one minus two q two", "expected_unicode": "p = 100 − 2q₁ − 2q₂", "expected_latex": "$p = 100 - 2q_1 - 2q_2$"}
+{"id": "RC-032", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "q one equals fifty minus p", "expected_unicode": "q₁ = 50 − p", "expected_latex": "$q_1 = 50 - p$"}
+{"id": "RC-033", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "p times q one", "expected_unicode": "p·q₁", "expected_latex": "$p \\cdot q_1$"}
+{"id": "RC-034", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "q 一加 q 二", "expected_unicode": "q₁ + q₂", "expected_latex": "$q_1 + q_2$"}
+{"id": "RC-035", "kind": "must-change", "category": "q-index", "source": "adversarial", "input": "The answer to Q five is x equals two.", "expected_unicode": "The answer to Q5 is x = 2.", "expected_latex": "The answer to Q5 is $x = 2$.", "note": "a formula in the sentence does not turn the label into a symbol", "scope": "pipeline"}
+{"id": "RC-036", "kind": "must-change", "category": "q-index", "source": "adversarial", "input": "In Q two the demand is q equals fifty minus p.", "expected_unicode": "In Q2 the demand is q = 50 − p.", "expected_latex": "In Q2 the demand is $q = 50 - p$.", "scope": "pipeline"}
+{"id": "RK-040", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q three is hard."}
+{"id": "RK-041", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q three is harder than Q four."}
+{"id": "RK-042", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Do Q one and Q two before class."}
+{"id": "RK-043", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q three"}
+{"id": "RK-044", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q and A starts at five."}
+{"id": "RK-045", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q one revenue was up."}
+{"id": "RK-046", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Q1 plus Q2 revenue was up."}
+{"id": "RK-047", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Do Q one plus Q two for homework."}
+{"id": "RK-048", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Exercise three Q two H is the hard one."}
+{"id": "RK-049", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "See question three and part B."}
+{"id": "RK-050", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Vitamin D plus K two is what the doctor suggested."}
+{"id": "RK-051", "kind": "must-keep", "category": "q-index-prose", "source": "adversarial", "input": "Plan B plus a bonus sounds fine."}
+{"id": "RC-037", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "y equals intercept minus slope times x", "expected_unicode": "y = intercept − slope·x", "expected_latex": "$y = \\text{intercept} - \\text{slope} \\cdot x$"}
+{"id": "RC-038", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "profit equals p times q minus cost", "expected_unicode": "profit = p·q − cost", "expected_latex": "$\\text{profit} = p \\cdot q - \\text{cost}$"}
+{"id": "RC-039", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "beta equals covariance over variance", "expected_unicode": "β = covariance/variance", "expected_latex": "$\\beta = \\frac{\\text{covariance}}{\\text{variance}}$"}
+{"id": "RC-040", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "r equals dividend over price plus g", "expected_unicode": "r = dividend/price + g", "expected_latex": "$r = \\frac{\\text{dividend}}{\\text{price}} + g$"}
+{"id": "RC-041", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "intercept minus slope times x", "expected_unicode": "intercept − slope·x", "expected_latex": "$\\text{intercept} - \\text{slope} \\cdot x$", "note": "one symbol, two operators"}
+{"id": "RC-042", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "revenue equals p times q", "expected_unicode": "revenue = p·q", "expected_latex": "$\\text{revenue} = p \\cdot q$"}
+{"id": "RC-043", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "y equals alpha plus beta times income", "expected_unicode": "y = α + β·income", "expected_latex": "$y = \\alpha + \\beta \\cdot \\text{income}$"}
+{"id": "RC-044", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "pi sub one equals revenue minus c times q sub one", "expected_unicode": "π₁ = revenue − c·q₁", "expected_latex": "$\\pi_1 = \\text{revenue} - c \\cdot q_1$"}
+{"id": "RC-045", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "y hat equals intercept plus slope times x", "expected_unicode": "ŷ = intercept + slope·x", "expected_latex": "$\\hat{y} = \\text{intercept} + \\text{slope} \\cdot x$"}
+{"id": "RC-046", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "y 等于 intercept 加 slope 乘以 x", "expected_unicode": "y = intercept + slope·x", "expected_latex": "$y = \\text{intercept} + \\text{slope} \\cdot x$"}
+{"id": "RC-047", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "所以 profit 等于 p 乘以 q 减 cost", "expected_unicode": "所以 profit = p·q − cost", "expected_latex": "所以 $\\text{profit} = p \\cdot q - \\text{cost}$"}
+{"id": "RC-048", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "bracket price minus c bracket times q", "expected_unicode": "(price − c)·q", "expected_latex": "$(\\text{price} - c) \\cdot q$"}
+{"id": "RC-049", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "total cost equals f plus c times q", "expected_unicode": "total cost = f + c·q", "expected_latex": "total $\\text{cost} = f + c \\cdot q$", "note": "the last word of a longer name is the operand"}
+{"id": "RC-050", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "p times q minus cost and then we stop", "expected_unicode": "p·q − cost and then we stop", "expected_latex": "$p \\cdot q - \\text{cost}$ and then we stop", "note": "a function word ends the operand"}
+{"id": "RC-051", "kind": "must-change", "category": "word-operand", "source": "adversarial", "input": "Several times n squared is still fine.", "expected_unicode": "Several times n² is still fine.", "expected_latex": "Several times $n^2$ is still fine.", "note": "a rejected word span falls back to today's parse"}
+{"id": "RC-052", "kind": "must-change", "category": "word-operand", "source": "adversarial", "input": "We have an advantage over n squared algorithms.", "expected_unicode": "We have an advantage over n² algorithms.", "expected_latex": "We have an advantage over $n^2$ algorithms."}
+{"id": "RC-053", "kind": "must-change", "category": "word-operand", "source": "adversarial", "input": "That is an improvement over x sub one.", "expected_unicode": "That is an improvement over x₁.", "expected_latex": "That is an improvement over $x_1$."}
+{"id": "RC-054", "kind": "must-change", "category": "word-operand", "source": "adversarial", "input": "The answer is in x plus y form.", "expected_unicode": "The answer is in x + y form.", "expected_latex": "The answer is in $x + y$ form.", "note": "a weak relation does not take a word operand"}
+{"id": "RC-055", "kind": "must-change", "category": "hotword", "source": "synthetic", "input": "y equals intercept minus slope times x", "knownTerms": ["intercept", "Slope"], "expected_unicode": "y = intercept − slope·x", "expected_latex": "$y = \\text{intercept} - \\text{slope} \\cdot x$", "note": "a dictionary word is copied verbatim and may be an operand"}
+{"id": "RC-056", "kind": "must-change", "category": "hotword", "source": "synthetic", "input": "Intercept minus slope times x", "knownTerms": ["intercept"], "expected_unicode": "Intercept − slope·x", "expected_latex": "$\\text{Intercept} - \\text{slope} \\cdot x$", "note": "a dictionary word may open the span"}
+{"id": "RK-052", "kind": "must-keep", "category": "hotword", "source": "adversarial", "input": "Claude plus Codex reviewed the diff.", "knownTerms": ["Claude", "Codex"]}
+{"id": "RK-053", "kind": "must-keep", "category": "hotword", "source": "adversarial", "input": "Flowtype plus x is not a formula.", "knownTerms": ["Flowtype"]}
+{"id": "RK-054", "kind": "must-keep", "category": "hotword", "source": "adversarial", "input": "Use Qwen over y for speed.", "knownTerms": ["Qwen"]}
+{"id": "RC-057", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "bracket one minus t bracket time y", "expected_unicode": "(1 − t)·y", "expected_latex": "$(1 - t) \\cdot y$"}
+{"id": "RC-058", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "When supply equal demand, p star equal five.", "expected_unicode": "When supply equal demand, p* = 5.", "expected_latex": "When supply equal demand, $p^* = 5$.", "note": "words on both sides of equal: not a formula", "scope": "pipeline"}
+{"id": "RC-059", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "At a time t plus one the shock hits.", "expected_unicode": "At a time t + 1 the shock hits.", "expected_latex": "At a time $t + 1$ the shock hits.", "note": "a time is the article and the noun", "scope": "pipeline"}
+{"id": "RC-060", "kind": "must-change", "category": "base-form-prose", "source": "adversarial", "input": "At one time x plus y were the only inputs.", "expected_unicode": "At one time x + y were the only inputs.", "expected_latex": "At one time $x + y$ were the only inputs.", "note": "one time is prose"}
+{"id": "RC-061", "kind": "must-change", "category": "bracket-prose", "source": "adversarial", "input": "The tax bracket x plus y is not a thing.", "expected_unicode": "The tax bracket x + y is not a thing.", "expected_latex": "The tax bracket $x + y$ is not a thing.", "note": "an unclosed bracket in mid-sentence is the noun"}
+{"id": "RC-062", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "q equal q one plus q two", "expected_unicode": "q = q₁ + q₂", "expected_latex": "$q = q_1 + q_2$"}
+{"id": "RC-063", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "big Q equal q one plus q two", "expected_unicode": "Q = q₁ + q₂", "expected_latex": "$Q = q_1 + q_2$"}
+{"id": "RC-064", "kind": "must-change", "category": "q-index", "source": "synthetic", "input": "y equals to intercept minus intercept times q one plus q two", "expected_unicode": "y = intercept − intercept·q₁ + q₂", "expected_latex": "$y = \\text{intercept} - \\text{intercept} \\cdot q_1 + q_2$", "note": "the owner's first report (2026-12-07)"}
+{"id": "RC-065", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "total revenue equal p time q", "expected_unicode": "total revenue = p·q", "expected_latex": "total $\\text{revenue} = p \\cdot q$"}
+{"id": "RC-066", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "elasticity equals x over y times p over q", "expected_unicode": "elasticity = (x/y)·p/q", "expected_latex": "$\\text{elasticity} = \\frac{x}{y} \\cdot \\frac{p}{q}$"}
+{"id": "RC-067", "kind": "must-change", "category": "base-form", "source": "synthetic", "input": "the answer is x equal five or x equal minus two", "expected_unicode": "the answer is x = 5 or x = −2", "expected_latex": "the answer is $x = 5$ or $x = -2$"}
+{"id": "RK-055", "kind": "must-keep", "category": "word-operand", "source": "synthetic", "input": "MC equal MR", "note": "known limit: no single-letter or Greek symbol in the span (D100)"}
+{"id": "RK-056", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Then I equal ten."}
+{"id": "RC-068", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "NPV equals c over one plus r", "expected_unicode": "NPV = c/(1 + r)", "expected_latex": "$\\text{NPV} = \\frac{c}{1 + r}$"}
+{"id": "RC-069", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "r equals rf plus beta bracket rm minus rf bracket", "expected_unicode": "r = rf + β(rm − rf)", "expected_latex": "$r = \\text{rf} + \\beta(\\text{rm} - \\text{rf})$"}
+{"id": "RC-070", "kind": "must-change", "category": "word-operand", "source": "synthetic", "input": "profit equals p times q minus cost per unit", "expected_unicode": "profit = p·q minus cost per unit", "expected_latex": "$\\text{profit} = p \\cdot q$ minus cost per unit", "note": "known limit: a name of several words after an operator is not read"}
+{"id": "RC-071", "kind": "must-change", "category": "bracket", "source": "synthetic", "input": "pi equals bracket p minus c bracket times q", "expected_unicode": "π = (p − c)·q", "expected_latex": "$\\pi = (p - c) \\cdot q$"}
+{"id": "RC-072", "kind": "must-change", "category": "bracket", "source": "synthetic", "input": "l equals x plus y minus lambda bracket p x plus q y minus m bracket", "expected_unicode": "l = x + y − λ(px + qy − m)", "expected_latex": "$l = x + y - \\lambda(p x + q y - m)$"}
+{"id": "RK-057", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "The first time x was introduced was in week two."}
+{"id": "RK-058", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Every time q one goes up, price falls."}
+{"id": "RK-059", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Tax bracket one is ten percent."}
+{"id": "RK-060", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "Once upon a time x was the only variable."}
+{"id": "RK-061", "kind": "must-keep", "category": "base-form-prose", "source": "adversarial", "input": "I time it with a stopwatch."}
+{"id": "RK-062", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "U S plus Canada signed it."}
+{"id": "RK-063", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The U K minus Scotland is smaller."}
+{"id": "RK-064", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Coffee plus milk is my usual order."}
+{"id": "RK-065", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Google plus was shut down years ago."}
+{"id": "RK-066", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The meeting is over budget and over time."}
+{"id": "RK-067", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "My salary minus tax equals not much."}
+{"id": "RK-068", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The result equals what we expected minus the cost."}
+{"id": "RK-069", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "I think x equals what you said minus the fee."}
+{"id": "RK-070", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Hard work plus luck equals success."}
+{"id": "RK-071", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Revenue minus cost equals profit."}
+{"id": "RK-072", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Price times quantity equals revenue."}
+{"id": "RK-073", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Assets equal liabilities plus equity."}
+{"id": "RK-074", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "She got an A minus on the essay."}
+{"id": "RK-075", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "He scored a B plus in accounting."}
+{"id": "RK-076", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The S plus model costs more."}
+{"id": "RK-077", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "It is ten times better than the old version."}
+{"id": "RK-078", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "This is x times faster, I am not sure how many."}
+{"id": "RK-079", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "We ran it n times before lunch."}
+{"id": "RK-080", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Delta over United any day."}
+{"id": "RK-081", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Total cost minus fixed cost gives variable cost."}
+{"id": "RK-082", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Net income equals revenue minus expenses minus tax."}
+{"id": "RK-083", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Gross margin over revenue is the ratio I want."}
+{"id": "RK-084", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Two plus years of experience is required."}
+{"id": "RK-085", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The score was three over par."}
+{"id": "RK-086", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Think of it as input times weight plus bias."}
+{"id": "RK-087", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Loss equals prediction minus target squared."}
+{"id": "RK-088", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Y Combinator plus Sequoia funded them."}
+{"id": "RK-089", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Section A plus section B cover the same topic."}
+{"id": "RK-090", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Type C plus adapter included."}
+{"id": "RK-091", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "I'll take option A over option B."}
+{"id": "RK-092", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Windows minus the bloat would be nice."}
+{"id": "RK-093", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Team A equals team B on paper."}
+{"id": "RK-094", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "X plus premium costs more now."}
+{"id": "RK-095", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Disney plus raised prices again."}
+{"id": "RK-096", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Apple TV plus has that show."}
+{"id": "RK-097", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "C plus plus is harder than Python."}
+{"id": "RK-098", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The function returns x plus the offset."}
+{"id": "RK-099", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Set y equal to the baseline."}
+{"id": "RK-100", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Increase x over time."}
+{"id": "RK-101", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Growth over time equals trend plus noise."}
+{"id": "RK-102", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The ratio of debt over equity matters."}
+{"id": "RK-103", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Minus the tip it was forty dollars."}
+{"id": "RK-104", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Please review the PR and merge it over the weekend."}
+{"id": "RK-105", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The price is x plus tax."}
+{"id": "RK-106", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Shipping is y minus discount."}
+{"id": "RK-107", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "It costs n times more."}
+{"id": "RK-108", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "We need x plus something else."}
+{"id": "RK-109", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Either x or price times volume."}
+{"id": "RK-110", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The meeting ran over n minutes."}
+{"id": "RK-111", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Sales plus marketing equals growth."}
+{"id": "RK-112", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "That is ten percent over budget."}
+{"id": "RK-113", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Rent plus utilities over income is the ratio."}
+{"id": "RK-114", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "A plus B testing is not a thing."}
+{"id": "RK-115", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Call me in five minus the traffic."}
+{"id": "RK-116", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "More people equals more problems."}
+{"id": "RK-117", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Less is more plus it is cheaper."}
+{"id": "RK-118", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Claude plus Codex reviewed the diff."}
+{"id": "RK-119", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "The branch is main plus two commits."}
+{"id": "RK-120", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Opus over Sonnet for this kind of task."}
+{"id": "RK-121", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "It is version two plus a hotfix."}
+{"id": "RK-122", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "Speed times accuracy is the tradeoff."}
+{"id": "RK-123", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "这个 feature 加 login 以后就可以上线了。"}
+{"id": "RK-124", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "price 乘以 quantity 就是 revenue。"}
+{"id": "RK-125", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "我觉得 plan A 加 plan B 都可以。"}
+{"id": "RK-126", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "这个 bug 等于没修。"}
+{"id": "RK-127", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "用户数乘以转化率等于订单数。"}
+{"id": "RK-128", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "这次 x 等于没用。"}
+{"id": "RK-129", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "把 token 减 overhead 就是可用的 context。"}
+{"id": "RK-130", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "API 加 UI 一起改。"}
+{"id": "RK-131", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "成本 minus 折扣就是利润。"}
+{"id": "RK-132", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "这个方案等于 plan B 加一点改动。"}
+{"id": "RK-133", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "先 merge 再加 test。"}
+{"id": "RK-134", "kind": "must-keep", "category": "word-prose", "source": "adversarial", "input": "session 加 worktree 都要清理。"}

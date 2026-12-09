@@ -31,6 +31,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Preview Release
 
 - The public GitHub repository and hosted CI are live.
+- `v0.1.0-preview.17` makes spoken formulas and numbers hold up better in
+  everyday speech. Math notation now reads the plain forms people actually
+  say (`equal`, `time`, `divide by`), a bare `bracket ... bracket` as
+  parentheses, `q one` as an indexed variable when it sits in a formula, and
+  an ordinary word as an operand (`y equal intercept minus slope times x`).
+  Recording keeps 0.4 s after you release the key so the last word is not
+  cut off, decimals the speech model writes in Title Case or in Chinese
+  before a capitalised word become numbers (`GPT Five Point Five Pro` →
+  `GPT 5.5 Pro`, `Gemini二点五Pro` → `Gemini2.5Pro`), and the article in
+  `A 50 percent discount` or `I got a 50` is no longer joined into a label.
 - `v0.1.0-preview.16` fixes a single dictation being pasted over and over in
   some apps, such as WhatsApp. Flowtype's simulated Command-V never released
   the Command key, so apps built with Mac Catalyst treated the shortcut as

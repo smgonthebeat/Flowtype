@@ -202,7 +202,7 @@ enum MathLexiconTables {
     // MARK: Operators (phrase -> (operator, strength))
 
     static let relations: [String: (MathRelationOperator, Int)] = [
-        "equals": (.equal, 2), "is equal to": (.equal, 2), "equal to": (.equal, 2), "is equals to": (.equal, 2), "equals to": (.equal, 2),
+        "equals": (.equal, 2), "equal": (.equal, 2), "is equal to": (.equal, 2), "equal to": (.equal, 2), "is equals to": (.equal, 2), "equals to": (.equal, 2),
         "is not equal to": (.notEqual, 2), "not equal to": (.notEqual, 2), "does not equal": (.notEqual, 2),
         "is greater than or equal to": (.greaterEqual, 2), "is less than or equal to": (.lessEqual, 2),
         "is greater than": (.greater, 2), "is less than": (.less, 2),
@@ -236,12 +236,58 @@ enum MathLexiconTables {
         "正负": (.plusMinus, 2), "加减": (.plusMinus, 2), "加上": (.plus, 2), "加": (.plus, 2), "减去": (.minus, 2),
         "减": (.minus, 2)
     ]
-    static let multiplications: [String: Int] = ["times": 1, "multiplied by": 2]
+    static let multiplications: [String: Int] = ["times": 1, "multiplied by": 2, "time": 1, "multiply by": 2]
     static let zhMultiplications: [String: Int] = ["乘以": 2, "乘上": 2, "乘": 1]
     /// Division words: all over takes the whole additive expression as the numerator (design.md 5.5).
     static let divisions: [String: (isAllOver: Bool, strength: Int)] = [
-        "all over": (true, 2), "divided by": (false, 2), "over": (false, 0)
+        "all over": (true, 2), "divided by": (false, 2), "divide by": (false, 2), "over": (false, 0)
     ]
+    /// Operator words in their base form (x equal three, p time q: owner recordings 2026-12-09). They are
+    /// also ordinary English (created equal, one more time, divide by zero), so the parser reads them
+    /// only with the operand right after them (no punctuation between), time / divide by / multiply by
+    /// not after a word, "one" or an article that opens the span, and equal after an unknown word adds
+    /// no evidence.
+    static let baseFormOperators: Set<String> = ["equal", "time", "divide by", "multiply by"]
+
+    // MARK: Grouping words
+
+    static let openGroupPhrases = [
+        "open paren", "open parenthesis", "left paren", "left parenthesis", "open bracket", "left bracket"
+    ]
+    static let closeGroupPhrases = [
+        "end quantity", "close quantity", "close paren", "close parenthesis", "right paren", "right parenthesis",
+        "close bracket", "right bracket"
+    ]
+    /// Said alone it opens a group, and the next one closes it (5 plus 6 bracket x plus y bracket).
+    static let bareGroupWord = "bracket"
+
+    // MARK: Unknown words as operands
+
+    /// Words that never stand as an operand: grammar words, fillers and quantifiers (a closed class),
+    /// and the operator and modifier vocabulary itself.
+    static let nonOperandWords: Set<String> = {
+        var words: Set<String> = [
+            "the", "a", "an", "this", "that", "these", "those", "it", "its", "we", "you", "they", "he", "she", "i",
+            "me", "my", "your", "our", "their", "his", "her", "them", "us", "what", "which", "who", "whom", "whose",
+            "when", "where", "why", "how", "is", "are", "was", "were", "be", "been", "being", "am", "do", "does",
+            "did", "have", "has", "had", "will", "would", "can", "could", "should", "shall", "may", "might", "must",
+            "not", "no", "yes", "and", "or", "but", "so", "if", "then", "than", "because", "as", "of", "to", "in",
+            "on", "at", "by", "for", "with", "from", "into", "about", "like", "just", "maybe", "very", "also", "too",
+            "there", "here", "now", "some", "any", "all", "each", "every", "both", "more", "most", "less", "least",
+            "much", "many", "several", "few", "multiple", "other", "another", "else", "only", "even", "still",
+            "again", "one", "something", "anything", "nothing", "everything", "thing", "things", "okay", "ok",
+            "well", "right", "up", "down", "out", "off", "go", "oh", "hey", "let", "lets", "get", "got",
+            "sub", "subscript", "factorial", "choose", "given", "percent", "point", "brackets", "paren",
+            "parenthesis", "parentheses", "quantity", "fraction", "root", "power", "raised", "capital", "uppercase",
+            "lowercase", "greater", "approximately", "proportional", "approaches", "implies", "infinity"
+        ]
+        for phrases in [Array(additions.keys), Array(multiplications.keys), Array(divisions.keys), Array(accents.keys),
+                        Array(accentAliases.keys), Array(marks.keys), Array(markAliases.keys), Array(powers.keys),
+                        Array(powerAliases.keys), ["equals", "equal", bareGroupWord]] {
+            for phrase in phrases { words.formUnion(phrase.split(separator: " ").map(String.init)) }
+        }
+        return words
+    }()
     static let zhDivisions: [String: (isAllOver: Bool, strength: Int)] = ["除以": (false, 2)]
 
     // MARK: Postfix modifiers

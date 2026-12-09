@@ -415,7 +415,11 @@ enum ChineseNumericRecognizers {
             if let follow = text.at(tokenEnd), CharClass.isASCIIDigit(follow) || follow == "_" {
                 return "glued to an identifier"
             }
-            if !(token.count == 1 || UnitLexicon.latinUnits.contains(token) || UnitLexicon.latinUnits.contains(token.lowercased())) {
+            // A capitalised word is a separate word the model wrote without a space (二点五Pro);
+            // a lower-case run is a suffix or an identifier (五点六th, 五点六foo).
+            let isCapitalisedWord = token.count > 1 && token.first.map(CharClass.isASCIIUppercase) == true
+            if !(token.count == 1 || isCapitalisedWord || UnitLexicon.latinUnits.contains(token)
+                || UnitLexicon.latinUnits.contains(token.lowercased())) {
                 return "glued to a Latin word"
             }
         }

@@ -66,4 +66,9 @@ final class TranscriptionIssueDetectorTests: XCTestCase {
         XCTAssertNil(TranscriptionIssueDetector.issue(for: "请看 Q4(b) and (c)。", recordingDuration: 3))
         XCTAssertNil(TranscriptionIssueDetector.issue(for: String(repeating: "今天我们讨论模型和测试。", count: 20), recordingDuration: 45))
     }
+
+    func testRetentionLimitIsThreeUnlessTestModeIsOn() {
+        XCTAssertEqual(RetainedRecordingStore.limit(testMode: false), 3)
+        XCTAssertEqual(RetainedRecordingStore.limit(testMode: true), 20)
+    }
 }

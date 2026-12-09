@@ -35,6 +35,10 @@ struct MathToken {
     var isSentenceInitial = false
     /// Belongs to a label such as "part B" or "Q three" (design.md 3 rule 6).
     var isClaimedByLabel = false
+    /// A dictionary term that is one plain word: still copied verbatim, but it may stand as an operand.
+    var isHotwordWord = false
+    /// Follows a label word that is itself one letter (Q three): a label alone, an index inside a formula.
+    var followsLetterLabel = false
 
     init(_ kind: Kind, _ text: String, start: Int, end: Int, value: String? = nil) {
         self.kind = kind
